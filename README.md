@@ -117,7 +117,12 @@ Lecornu, etc.). A share Wikipedia reports only as an upper bound (e.g. `<1`)
 is encoded as the midpoint of that bound (`0.5`), with the original reading
 kept in `notes`.
 
-Latest polls: OpinionWay (n=912, 25–26 November, one scenario) — RN (Le Pen)
+Latest polls: Cluster17 (n=1534, 24–26 November, five scenarios) — RN (Le Pen)
+28.5–35%, Mélenchon 20–22%, Glucksmann 9–15%, Philippe 8–15.5% (four
+scenarios), Lisnard 10–18% (four scenarios), Retailleau 5–5.5%, Attal 2.5% and
+Villepin 3% (two scenarios each); Teddy Riner, Natacha Polony and François
+Asselineau were tested in one scenario, folded into `Autre` (5.5%);
+OpinionWay (n=912, 25–26 November, one scenario) — RN (Le Pen)
 33%, Mélenchon 16%, Glucksmann 10%, Lisnard 12%, Philippe 8%, Attal 4%,
 Retailleau 4%; judoka Teddy Riner and Karim Bouamrane were tested as
 independents, folded into `Autre` (2.5%); second-round match-ups for this

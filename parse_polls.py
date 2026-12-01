@@ -33,6 +33,51 @@ FIRST_ROUND_ALIASES = {'LePen_RN': 'RN', 'Bardella_RN': 'RN', 'Autres': 'Autre'}
 # candidate. Only the former is re-routed (see `route_other`).
 OTHER_COLUMN = 'Autre'
 
+# Pollster names as Wikipedia spells them -> as the CSVs spell them. Editors
+# write one institute several ways; without this a spelling change splits an
+# institute into two series and makes every run diff against the committed
+# CSV. "OpinonWay" is a standing typo on the 25-26 novembre 2026 poll
+# (hand-corrected in deb2c53); "Cluster 17" is how Wikipedia writes the
+# institute from 24-26 novembre 2026, after months of "Cluster17".
+POLLSTER_ALIASES = {'OpinonWay': 'OpinionWay', 'Cluster 17': 'Cluster17'}
+
+def canonical_pollster(name):
+    return POLLSTER_ALIASES.get(name, name)
+
+# A poll's whole-panel sample size, for polls whose scenarios Wikipedia lists
+# with a separate sub-sample each. Keyed by (pollster, date) as the
+# first-round CSV spells them (no year).
+#
+# `(pollster, date, sample)` is what identifies one poll downstream:
+# visualize_polls.py averages every row sharing it. Per-scenario sub-samples
+# would turn one poll into one "poll" per scenario. The owner's rule
+# (2026-12-01): record the size of the whole panel the poll was fielded on,
+# in every scenario and in its second-round rows too. That is the figure the
+# institute and the commission des sondages publish as the poll's sample, and
+# what we recorded before Wikipedia switched to sub-samples. Malopedia's
+# revisions 241812377 and 241814894 (2026-11-30) made that switch for the
+# first two polls below; Harris's second-round rows changed the same way.
+#
+# A poll with per-scenario samples and no entry here is reported on stderr
+# and parsed with its largest sub-sample as a stand-in, which keeps the poll
+# together but is not its real sample: add the real figure here before
+# committing it.
+POOLED_SAMPLES = {
+    ('YouGov', '12-17 novembre'): '952',   # sub-samples 626/630/640/590/644
+    ('Elabe', '12-13 novembre'): '1500',   # sub-samples 1050/1028/1046/1046/1048/1076
+    ('Harris', '18-19 novembre'): '2088',  # second round only: 1208
+}
+
+def pooled_sample(pollster, date):
+    """The whole-panel sample for a poll in POOLED_SAMPLES, else None. Takes
+    either CSV's date form: the second round's carries a trailing year."""
+    date = re.sub(r'\s+\d{4}$', '', date or '')
+    return POOLED_SAMPLES.get((pollster, date))
+
+def clean_sample(raw):
+    sample = clean_text(strip_attrs(raw)).replace('\xa0', ' ')
+    return re.sub(r'(?<=\d)\s(?=\d)', '', sample)
+
 def get_attr_int(s, name):
     m = re.search(rf'{name}\s*=\s*"?(\d+)"?', s)
     return int(m.group(1)) if m else None
@@ -141,9 +186,18 @@ def slugify(text):
 
 # A candidate's header cell, once refs are stripped:
 #   [[Jean-Luc Mélenchon|Mélenchon]]<br><small>([[La France insoumise|LFI]])</small>
+# The party is usually a wikilink, but not always: the "Octobre-décembre 2026"
+# sub-table writes Villepin's as plain text, <small>(LFH)</small>. Accept both,
+# or that column falls through to header_key's plain-text fallback and comes
+# out as a garbled key instead of Villepin_LFH (seen 2026-12-01).
 HEADER_NAME_RE = re.compile(
-    r'\[\[[^|\]]+\|([^\]]+)\]\]\s*<br\s*/?>\s*<small>\(\s*\[\[[^|\]]+\|([^\]]+)\]\]'
+    r'\[\[[^|\]]+\|([^\]]+)\]\]\s*<br\s*/?>\s*<small>\(\s*'
+    r'(?:\[\[[^|\]]+\|([^\]]+)\]\]|([^\[\]()<>|]+?)\s*\))'
 )
+
+def header_name_party(m):
+    """(name, party) from a HEADER_NAME_RE match, whichever party form hit."""
+    return m.group(1), m.group(2) or m.group(3)
 # A party slot with nobody named in it yet:
 #   Candidat<br>[[Rassemblement national|RN]]
 HEADER_PLACEHOLDER_RE = re.compile(
@@ -157,7 +211,8 @@ def header_key(cell):
     cell = strip_refs(cell)
     m = HEADER_NAME_RE.search(cell)
     if m:
-        key = f"{slugify(m.group(1))}_{slugify(m.group(2))}"
+        name, party = header_name_party(m)
+        key = f"{slugify(name)}_{slugify(party)}"
         return FIRST_ROUND_ALIASES.get(key, key)
     m = HEADER_PLACEHOLDER_RE.search(cell)
     if m:
@@ -361,6 +416,7 @@ def report_column_changes(parsed, seen):
 def parse_table(blocks, columns, n_meta, known):
     polls = []
     pollster = date = sample = None
+    per_scenario = False
     remaining = 0
     scenario_idx = 0
     poll_idx = 0
@@ -377,16 +433,28 @@ def parse_table(blocks, columns, n_meta, known):
             if all(strip_attrs(c) == '' for c in cells):
                 continue
             meta = [clean_text(strip_attrs(c)) for c in cells[:n_meta]]
-            pollster, date, sample = (meta + [None] * 3)[:3]
-            sample = (sample or '').replace('\xa0', ' ')
-            sample = re.sub(r'(?<=\d)\s(?=\d)', '', sample)
+            pollster, date, _ = (meta + [None] * 3)[:3]
+            pollster = canonical_pollster(pollster)
+            sample = clean_sample(cells[2]) if n_meta >= 3 else ''
             r = get_attr_int(cells[0], 'rowspan') or 1
             remaining = r
             scenario_idx = 0
             poll_idx += 1
             value_cells = cells[n_meta:]
+            # Normally the sample cell rowspans the whole poll like the
+            # pollster and date. When it doesn't, every further scenario row
+            # opens with its own sample cell: the poll lists one sub-sample
+            # per scenario (see POOLED_SAMPLES).
+            per_scenario = (n_meta >= 3 and r > 1
+                            and (get_attr_int(cells[2], 'rowspan') or 1) < r)
+            if per_scenario:
+                sub_samples = [sample]
+                poll_start = len(polls)
         else:
             value_cells = cells
+            if per_scenario:
+                sub_samples.append(clean_sample(value_cells[0]))
+                value_cells = value_cells[1:]
 
         scenario_idx += 1
         remaining -= 1
@@ -411,7 +479,23 @@ def parse_table(blocks, columns, n_meta, known):
             ci += colspan
         row['notes'] = '; '.join(notes)
         polls.append(row)
+        if per_scenario and remaining == 0:
+            settle_sample(polls[poll_start:], sub_samples)
     return polls
+
+def settle_sample(rows, sub_samples):
+    """Give every scenario of a poll listed with per-scenario sub-samples the
+    poll's one whole-panel sample (owner's rule 2026-12-01, POOLED_SAMPLES)."""
+    pollster, date = rows[0]['pollster'], rows[0]['date']
+    sample = pooled_sample(pollster, date)
+    if sample is None:
+        sample = str(max(int(x) for x in sub_samples if x.isdigit()))
+        print(f"per-scenario samples for {pollster} {date} "
+              f"({', '.join(sub_samples)}) with no POOLED_SAMPLES entry: "
+              f"using {sample} as a stand-in -- add the poll's real sample",
+              file=sys.stderr)
+    for row in rows:
+        row['sample'] = sample
 
 # --- second-round (runoff) matchup tables -----------------------------
 #
@@ -448,7 +532,8 @@ EXCLUDED_SECOND_ROUND_ROWS = {
     # Wikitext date spacing changed from "2 - 5 avril 2024" to "2-5 avril 2024"
     # between 2026-10-05 and 2026-10-15 (part of a wider hyphen-spacing cleanup
     # across the second-round tables); key updated 2026-10-15 to match.
-    ("Ruffin_D-LePen_RN", "Cluster 17", "2-5 avril 2024"),
+    # Pollster spelled "Cluster17" since POLLSTER_ALIASES (2026-12-01).
+    ("Ruffin_D-LePen_RN", "Cluster17", "2-5 avril 2024"),
 }
 
 def is_second_round_event_row(lines):
@@ -461,7 +546,7 @@ def parse_second_round_rows(text):
     rows = []
     for heading, table in HYPOTHESIS_RE.findall(section):
         header = '\n'.join(l for l in table.split('\n') if l.lstrip().startswith('!'))
-        names = HEADER_NAME_RE.findall(strip_refs(header))
+        names = [header_name_party(m) for m in HEADER_NAME_RE.finditer(strip_refs(header))]
         if len(names) != 2:
             continue
         (name_a, party_a), (name_b, party_b) = names
@@ -479,10 +564,9 @@ def parse_second_round_rows(text):
             if all(strip_attrs(c) == '' for c in cells):
                 continue  # legend/style row
 
-            pollster = clean_text(strip_attrs(cells[0]))
+            pollster = canonical_pollster(clean_text(strip_attrs(cells[0])))
             date = clean_text(strip_attrs(cells[1]))
-            sample = clean_text(strip_attrs(cells[2])).replace('\xa0', ' ')
-            sample = re.sub(r'(?<=\d)\s(?=\d)', '', sample)
+            sample = pooled_sample(pollster, date) or clean_sample(cells[2])
             pct_a, _, _ = parse_value_cell(cells[3])
             pct_b, _, _ = parse_value_cell(cells[4])
 
