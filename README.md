@@ -61,7 +61,7 @@ python3 parse_polls.py /tmp/frelec_raw.wiki polls_2027_second_round.csv --second
 First-round voting-intention polls, January–November 2026, scraped from the French
 Wikipedia article
 ["Liste de sondages sur l'élection présidentielle française de 2027"](https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027)
-(pulled 2026-11-26).
+(pulled 2026-12-01).
 
 Dominique de Villepin gained his own `Villepin_LFH` column in the
 "Octobre-décembre 2026" sub-table on 2026-11-26 (Wikipedia revision
@@ -117,7 +117,15 @@ Lecornu, etc.). A share Wikipedia reports only as an upper bound (e.g. `<1`)
 is encoded as the midpoint of that bound (`0.5`), with the original reading
 kept in `notes`.
 
-Latest polls: Cluster17 (n=1534, 24–26 November, five scenarios) — RN (Le Pen)
+Latest polls: Ifop (n=1694, 27–30 November, seven scenarios) — RN (Le Pen)
+34–39%, Mélenchon 17–21%, Glucksmann 8–17%, Lisnard 15–22% (four scenarios),
+Philippe 8–19% (four scenarios), Attal 3–13% (three scenarios), Retailleau
+3–13% (three scenarios), Villepin 2% (three scenarios); judoka Teddy Riner,
+journalist Natacha Polony and Karim Bouamrane were tested as independents in
+one scenario, folded into `Autre` (2.5%); second-round match-ups have Le Pen
+leading all six challengers tested: Mélenchon (68–32), Retailleau (61–39),
+Attal (60–40), Glucksmann (59–41), Philippe (57–43) and Lisnard (53–47);
+Cluster17 (n=1534, 24–26 November, five scenarios) — RN (Le Pen)
 28.5–35%, Mélenchon 20–22%, Glucksmann 9–15%, Philippe 8–15.5% (four
 scenarios), Lisnard 10–18% (four scenarios), Retailleau 5–5.5%, Attal 2.5% and
 Villepin 3% (two scenarios each); Teddy Riner, Natacha Polony and François
@@ -204,7 +212,7 @@ included in this CSV — ask if you want those pulled too.
 
 Second-round (runoff) hypothetical match-up polls, January 2024 – November 2026,
 scraped from the same Wikipedia page's "Sondages concernant le second tour"
-section (pulled 2026-11-18). Each subsection there ("Hypothèse X – Y") polls
+section (pulled 2026-12-01). Each subsection there ("Hypothèse X – Y") polls
 one specific pairing — Attal, Mélenchon, Philippe, Glucksmann and Retailleau
 each against the RN candidate (Bardella through early 2026, Le Pen from her
 2026-07-07 candidacy onward), and, from Ifop's 24–25 August 2026 poll, a first
