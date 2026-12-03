@@ -10,8 +10,9 @@ Cluster17,24-26 novembre,1534,1,0.5,22,2.5,2.5,13,,15.5,,,,3.5,35,5.5,,
 Cluster17,24-26 novembre,1534,2,1,22,2.5,2.5,15,,,18,,,3,33,3,,
 Cluster17,24-26 novembre,1534,3,0.5,21,2,2.5,11,,12,14,,,3,31,3,,
 Cluster17,24-26 novembre,1534,4,0.5,21,2,2,10,2.5,8.5,11,3,5.5,2.5,29,2.5,,
-Cluster17,24-26 novembre,1534,5,0.5,20,2,2,9,2.5,8,10,3,5,2,28.5,2,5.5,Autre=5.5 (Riner (2); Polony (2); Asselineau (1.5))
-OpinionWay,25-26 novembre,912,1,1,16,2,1,10,4,8,12,2,4,2,33,3,2.5,Autre=2.5 (Bouamrane (<1); Riner (2))
+Cluster17,24-26 novembre,1534,5,0.5,20,2,2,9,2.5,8,10,3,5,2,28.5,2,5.5,Autre=5.5 (Asselineau (1.5); Polony (2); Riner (2))
+OpinionWay-2,25-26 novembre,912,1,1,16,2,2,10,5,7,11,3,4,1,33,3,2,Autre=2.0 (Riner)
+OpinionWay-1,25-26 novembre,912,1,1,16,2,1,10,4,8,12,2,4,2,33,3,2.5,Autre=2.5 (Bouamrane (<1); Riner (2))
 Harris,18-19 novembre,2088,1,1,18,1,1,11,4,9,11,1,4,1,31,3,4,Autre=4.0 (Riner)
 Harris,18-19 novembre,2088,2,1,19,1,1,11,,10,11,2,4,1,31,4,4,Autre=4.0 (Riner)
 Harris,18-19 novembre,2088,3,1,19,1,2,11,7,,12,2,5,1,30,4,5,Autre=5.0 (Riner)
