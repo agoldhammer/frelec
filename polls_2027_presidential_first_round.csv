@@ -1,4 +1,10 @@
 pollster,date,sample,scenario,Arthaud_LO,Melenchon_LFI,Roussel_PCF,Tondelier_LE,Glucksmann_PP,Attal_RE,Philippe_HOR,Lisnard_NE,Villepin_LFH,Retailleau_LR,DupontAignan_DLF,RN,Zemmour_REC,Autre,notes
+Harris,2-3 décembre,2103,1,1,17,1,1,9,5,6,16,2,4,1,31,5,1,Autre=1.0 (Riner)
+Harris,2-3 décembre,2103,2,1,17,1,,10,5,6,16,2,4,1,31,5,1,Autre=1.0 (Riner)
+Harris,2-3 décembre,2103,3,1,18,1,1,10,,8,18,2,3,1,32,4,1,Autre=1.0 (Riner)
+Harris,2-3 décembre,2103,4,1,18,2,,10,,8,17,2,4,1,32,4,1,Autre=1.0 (Riner)
+Harris,2-3 décembre,2103,5,1,17,2,1,11,6,,16,2,5,1,33,4,1,Autre=1.0 (Riner)
+Harris,2-3 décembre,2103,6,1,18,2,,11,6,,17,2,4,1,33,4,1,Autre=1.0 (Riner)
 Ifop,27-30 novembre,1694,1,0.5,17,1.5,2,8,3,8,15,2,3,1.5,34,2,2.5,Autre=2.5 (Bouamrane (0); Polony (1); Riner (1.5))
 Ifop,27-30 novembre,1694,2,0.5,17.5,2,2,8,3.5,8,15,2,3,1.5,35,2,,
 Ifop,27-30 novembre,1694,3,0.5,17.5,2,2.5,9.5,,10,16.5,2,,1.5,36,2,,

@@ -187,17 +187,19 @@ def slugify(text):
 # A candidate's header cell, once refs are stripped:
 #   [[Jean-Luc Mélenchon|Mélenchon]]<br><small>([[La France insoumise|LFI]])</small>
 # The party is usually a wikilink, but not always: the "Octobre-décembre 2026"
-# sub-table writes Villepin's as plain text, <small>(LFH)</small>. Accept both,
-# or that column falls through to header_key's plain-text fallback and comes
-# out as a garbled key instead of Villepin_LFH (seen 2026-12-01).
+# sub-table writes Villepin's as plain text, <small>(LFH)</small>, and later
+# as the abbreviation template <small>({{abrd|LFH|La France humaniste}})</small>.
+# Accept all three, or that column falls through to header_key's plain-text
+# fallback and comes out as a garbled key instead of Villepin_LFH (seen
+# 2026-12-01 and 2026-12-05).
 HEADER_NAME_RE = re.compile(
     r'\[\[[^|\]]+\|([^\]]+)\]\]\s*<br\s*/?>\s*<small>\(\s*'
-    r'(?:\[\[[^|\]]+\|([^\]]+)\]\]|([^\[\]()<>|]+?)\s*\))'
+    r'(?:\[\[[^|\]]+\|([^\]]+)\]\]|\{\{abrd\|([^|}]+)\|[^}]*\}\}|([^\[\]()<>|]+?)\s*\))'
 )
 
 def header_name_party(m):
     """(name, party) from a HEADER_NAME_RE match, whichever party form hit."""
-    return m.group(1), m.group(2) or m.group(3)
+    return m.group(1), m.group(2) or m.group(3) or m.group(4)
 # A party slot with nobody named in it yet:
 #   Candidat<br>[[Rassemblement national|RN]]
 HEADER_PLACEHOLDER_RE = re.compile(
