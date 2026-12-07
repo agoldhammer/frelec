@@ -126,6 +126,12 @@ def clean_text(s):
 def parse_value_cell(raw):
     content = strip_attrs(raw)
     content = clean_text(content)
+    # <small> is purely presentational and normally wraps the note *after*
+    # the value/<br> split below -- but an editor can write it the other way
+    # round, e.g. "1<small>'''<br>[[Polony]]'''</small>", with <br> nested
+    # inside it ahead of the link. Strip it up front so the split on <br>
+    # below always lands on the value boundary regardless of that ordering.
+    content = re.sub(r'</?small>', '', content)
     colspan = get_attr_int(raw, 'colspan') or 1
     if '<hr' in content:
         # Rare shape: the cell stacks two named sub-values -- two different

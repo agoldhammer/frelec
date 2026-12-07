@@ -61,7 +61,7 @@ python3 parse_polls.py /tmp/frelec_raw.wiki polls_2027_second_round.csv --second
 First-round voting-intention polls, January–December 2026, scraped from the French
 Wikipedia article
 ["Liste de sondages sur l'élection présidentielle française de 2027"](https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027)
-(pulled 2026-12-05).
+(pulled 2026-12-06).
 
 Dominique de Villepin gained his own `Villepin_LFH` column in the
 "Octobre-décembre 2026" sub-table on 2026-11-26 (Wikipedia revision
@@ -123,7 +123,14 @@ Latest polls: Harris (n=2103, 2–3 December, six scenarios) — RN (Le Pen)
 4–5%, Villepin 2%, Roussel 1–2%, Tondelier 1% (three scenarios); judoka
 Teddy Riner was tested as an independent in every scenario, folded into
 `Autre` (1%); second-round match-ups have Le Pen leading Mélenchon (69–31)
-and tied with Lisnard (50–50); Ifop (n=1694, 27–30 November, seven scenarios) — RN (Le Pen)
+and tied with Lisnard (50–50); Ipsos (n=12490, 26 November–3 December, five
+scenarios) — RN (Le Pen) 29.5–34%, Mélenchon 17.5%, Glucksmann 11–14%,
+Lisnard 13.5–17% (three scenarios), Philippe 7.5–12% (three scenarios),
+Attal 3–7.5% (three scenarios), Retailleau 3–9% (three scenarios), Villepin
+2.5–4%, Zemmour 3–3.5%, Roussel 2%, Tondelier 2.5–3%; journalist Natacha
+Polony was tested as an independent alongside judoka Teddy Riner in one
+scenario, folded into `Autre` (2.5%); Riner alone was tested as an
+independent in the other four scenarios, folded into `Autre` (2–3%); Ifop (n=1694, 27–30 November, seven scenarios) — RN (Le Pen)
 34–39%, Mélenchon 17–21%, Glucksmann 8–17%, Lisnard 15–22% (four scenarios),
 Philippe 8–19% (four scenarios), Attal 3–13% (three scenarios), Retailleau
 3–13% (three scenarios), Villepin 2% (three scenarios); judoka Teddy Riner,
