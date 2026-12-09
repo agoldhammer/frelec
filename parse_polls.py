@@ -113,6 +113,7 @@ def strip_refs(s):
 def clean_text(s):
     s = strip_refs(s)
     s = re.sub(r'\{\{blanc\|([^}]*)\}\}', r'\1', s)
+    s = re.sub(r'\{\{noir\|([^}]*)\}\}', r'\1', s, flags=re.IGNORECASE)
     s = re.sub(r"'''(.*?)'''", r'\1', s)
     s = re.sub(r'\{\{formatnum[:|]([^}]*)\}\}', r'\1', s, flags=re.IGNORECASE)
     s = re.sub(r'\[\[[^|\]]*\|([^\]]*)\]\]', r'\1', s)
