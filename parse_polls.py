@@ -44,6 +44,15 @@ POLLSTER_ALIASES = {'OpinonWay': 'OpinionWay', 'Cluster 17': 'Cluster17'}
 def canonical_pollster(name):
     return POLLSTER_ALIASES.get(name, name)
 
+def clean_meta_cell(cell):
+    """A pollster/date/sample cell's plain text. The pollster cell can carry
+    a trailing presentational note, e.g. "Ifop<br><small>''pour LCI, Le
+    Figaro et Sud Radio''</small>" naming who commissioned the poll -- that's
+    not part of the institute's name or the poll key, so drop anything from
+    the first <br> onward (date/sample cells never contain one)."""
+    text = clean_text(strip_attrs(cell))
+    return re.split(r'<br\s*/?>', text, maxsplit=1)[0].strip()
+
 # A poll's whole-panel sample size, for polls whose scenarios Wikipedia lists
 # with a separate sub-sample each. Keyed by (pollster, date) as the
 # first-round CSV spells them (no year).
@@ -441,7 +450,7 @@ def parse_table(blocks, columns, n_meta, known):
             # legend/style row: every cell strips to empty content
             if all(strip_attrs(c) == '' for c in cells):
                 continue
-            meta = [clean_text(strip_attrs(c)) for c in cells[:n_meta]]
+            meta = [clean_meta_cell(c) for c in cells[:n_meta]]
             pollster, date, _ = (meta + [None] * 3)[:3]
             pollster = canonical_pollster(pollster)
             sample = clean_sample(cells[2]) if n_meta >= 3 else ''
@@ -573,8 +582,8 @@ def parse_second_round_rows(text):
             if all(strip_attrs(c) == '' for c in cells):
                 continue  # legend/style row
 
-            pollster = canonical_pollster(clean_text(strip_attrs(cells[0])))
-            date = clean_text(strip_attrs(cells[1]))
+            pollster = canonical_pollster(clean_meta_cell(cells[0]))
+            date = clean_meta_cell(cells[1])
             sample = pooled_sample(pollster, date) or clean_sample(cells[2])
             pct_a, _, _ = parse_value_cell(cells[3])
             pct_b, _, _ = parse_value_cell(cells[4])
