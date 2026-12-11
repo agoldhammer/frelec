@@ -61,7 +61,7 @@ python3 parse_polls.py /tmp/frelec_raw.wiki polls_2027_second_round.csv --second
 First-round voting-intention polls, January–December 2026, scraped from the French
 Wikipedia article
 ["Liste de sondages sur l'élection présidentielle française de 2027"](https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027)
-(pulled 2026-12-08).
+(pulled 2026-12-10).
 
 Dominique de Villepin gained his own `Villepin_LFH` column in the
 "Octobre-décembre 2026" sub-table on 2026-11-26 (Wikipedia revision
@@ -117,7 +117,21 @@ Lecornu, etc.). A share Wikipedia reports only as an upper bound (e.g. `<1`)
 is encoded as the midpoint of that bound (`0.5`), with the original reading
 kept in `notes`.
 
-Latest polls: Odoxa (n=1032, 2–3 December, three scenarios) — RN (Le Pen)
+Latest polls: OpinionWay (n=945, 8–9 December, three scenarios) — RN (Le Pen)
+34–35%, Mélenchon 17–18%, Lisnard 16–18%, Glucksmann 12%, Philippe 7–9%,
+Retailleau 3% (two scenarios), Villepin 1–2%, Zemmour 3%, Roussel 1–2%,
+Tondelier 1% (two scenarios), Arthaud 1%; Attal was tested in one scenario
+(2%); judoka Teddy Riner was tested as an independent in every scenario,
+folded into `Autre` (0.5–1%, reported as <1 in two scenarios); Ifop (n=1884,
+7–9 December, five scenarios) — RN (Le Pen) 31–35%, Mélenchon 18–21%,
+Lisnard 17–23% (four scenarios), Glucksmann 10–15.5%, Philippe 7–17% (four
+scenarios), Roussel 2–3.5%, Zemmour 3–5%, Villepin 1.5–3% (three
+scenarios), Attal 3% (two scenarios), Retailleau 2% (two scenarios),
+Tondelier 1.5% (one scenario), Arthaud 0–1%; journalist Natacha Polony and
+judoka Teddy Riner were tested as independents in one scenario, folded into
+`Autre` (2.5%); second-round match-ups have Le Pen leading Mélenchon
+(67–33), Philippe (57–43) and Glucksmann (56–44), and tied with Lisnard
+(50–50); Odoxa (n=1032, 2–3 December, three scenarios) — RN (Le Pen)
 30.5–37%, Mélenchon 19.5–21%, Glucksmann 11.5–14%, Lisnard 17.5–20% (two
 scenarios), Philippe 9–15.5% (two scenarios), Zemmour 3.5–5%, Roussel 1%,
 Tondelier 1.5–2%, Arthaud 0.5–1%; Attal, Retailleau and Villepin were not
@@ -236,7 +250,7 @@ included in this CSV — ask if you want those pulled too.
 
 Second-round (runoff) hypothetical match-up polls, January 2024 – December 2026,
 scraped from the same Wikipedia page's "Sondages concernant le second tour"
-section (pulled 2026-12-08). Each subsection there ("Hypothèse X – Y") polls
+section (pulled 2026-12-10). Each subsection there ("Hypothèse X – Y") polls
 one specific pairing — Attal, Mélenchon, Philippe, Glucksmann and Retailleau
 each against the RN candidate (Bardella through early 2026, Le Pen from her
 2026-07-07 candidacy onward), and, from Ifop's 24–25 August 2026 poll, a first
