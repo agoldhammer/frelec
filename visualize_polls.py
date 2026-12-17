@@ -56,7 +56,7 @@ SERIES = {
 # Consistently minor candidates left off the chart (kept in the footnote so
 # the reader knows they were tested).
 EXCLUDED_NOTE = ("Non représentés (moyenne < 4%) : Villepin, Roussel, "
-                 "Dupont-Aignan, Arthaud.")
+                 "Dupont-Aignan, Arthaud, Riner.")
 
 THEMES = {
     "light": {
