@@ -61,7 +61,7 @@ python3 parse_polls.py /tmp/frelec_raw.wiki polls_2027_second_round.csv --second
 First-round voting-intention polls, January–December 2026, scraped from the French
 Wikipedia article
 ["Liste de sondages sur l'élection présidentielle française de 2027"](https://fr.wikipedia.org/wiki/Liste_de_sondages_sur_l%27%C3%A9lection_pr%C3%A9sidentielle_fran%C3%A7aise_de_2027)
-(pulled 2026-12-16).
+(pulled 2026-12-17).
 
 Judoka Teddy Riner (running as an independent) gained his own `Riner_SE`
 column with the 14–16 December 2026 Ifop poll's sub-table ("Octobre-décembre
@@ -72,6 +72,16 @@ Cluster17 poll) rather than starting only once they had a column of their
 own. Riner's average is well under 4%, so (like Villepin, Roussel,
 Dupont-Aignan and Arthaud) he isn't plotted as his own line on the
 first-round charts.
+
+On 2026-12-17 (Wikipedia revision 242391019) the "Octobre-décembre 2026"
+sub-table was split into separate "Décembre 2026" and "Octobre-novembre
+2026" sub-tables, and the new Octobre-novembre one does not carry a
+`Riner_SE` column; a follow-up edit the same day (revision 242391289) added
+Riner back into that sub-table's "Autre" notes instead. The seven affected
+rows (Cluster17 9–10 and 24–26 November, Elabe 12–13 November, Ifop 13–16
+and 27–30 November, OpinionWay 10–12 November, OpinionWay-1 25–26 November)
+now carry his share inside `Autre` rather than in `Riner_SE`; the combined
+total for each row is unchanged.
 
 Dominique de Villepin gained his own `Villepin_LFH` column in the
 "Octobre-décembre 2026" sub-table on 2026-11-26 (Wikipedia revision
@@ -127,7 +137,17 @@ Lecornu, etc.). A share Wikipedia reports only as an upper bound (e.g. `<1`)
 is encoded as the midpoint of that bound (`0.5`), with the original reading
 kept in `notes`.
 
-Latest polls: Ifop (n=1605, 14–16 December, four scenarios) — RN (Le Pen)
+Latest polls: YouGov (n=1045, 9–15 December, six scenarios) — RN (Le Pen)
+31–39%, Mélenchon 13–16%, Glucksmann 12–15%, Lisnard 14–20% (five
+scenarios), Philippe 5–12% (three scenarios), Villepin 2–5%, Zemmour 3–5%,
+Roussel 2–3%, DupontAignan 2–4%, Arthaud 1–2%, Tondelier 2–3% (four
+scenarios); Attal was tested in three scenarios (3–5%); Retailleau was
+tested in one scenario (4%); judoka Teddy Riner was tested in one scenario
+(1%); journalist Natacha Polony was tested as an independent in that same
+scenario, folded into `Autre` (1%); second-round match-ups have Le Pen
+leading all five challengers tested: Mélenchon (67–33), Attal (60–40),
+Philippe (58–42), Glucksmann (56–44) and Lisnard (53–47), and Philippe
+beating Mélenchon in a direct match-up (62–38); Ifop (n=1605, 14–16 December, four scenarios) — RN (Le Pen)
 31.5–35.5%, Mélenchon 19–21.5%, Glucksmann 11.5–15.5%, Lisnard 17–23% (three
 scenarios), Philippe 6–16.5% (three scenarios), Zemmour 2.5–5%, Roussel 2–3%,
 DupontAignan 1–2.5%, Arthaud 0–0.5%, Villepin 1.5–2% (two scenarios); Attal
